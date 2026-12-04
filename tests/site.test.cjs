@@ -79,3 +79,28 @@ test('before and after comparison still responds and the page has no script erro
   assert.deepEqual(errors, []);
   await page.close();
 });
+
+test('service pages are discoverable, readable on mobile, and included in the sitemap', async () => {
+  const page = await open({ viewport: { width: 390, height: 844 } });
+  const sitemap = await (await fetch(origin + '/sitemap.xml')).text();
+  for (const [path, heading] of [
+    ['forestry-mulching.html', 'Forestry Mulching'],
+    ['brush-lot-clearing.html', 'Brush & Lot Clearing'],
+    ['dirt-work.html', 'Dirt Work & Site Preparation']
+  ]) {
+    await page.goto(origin);
+    await page.locator('#services a[href="' + path + '"]').first().click();
+    assert.equal(new URL(page.url()).pathname, '/' + path);
+    assert.match(await page.locator('h1').textContent(), new RegExp(heading));
+    assert.equal(await page.locator('h1').count(), 1);
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://ozarklandclearing.com/' + path);
+    assert.ok(sitemap.includes('<loc>https://ozarklandclearing.com/' + path + '</loc>'));
+    assert.equal(await page.locator('#contact a[href="tel:+15735788943"]').isVisible(), true);
+    assert.equal(await page.locator('#contact a[href="mailto:info@ozarklandclearing.com"]').first().isVisible(), true);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    const service = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+    assert.equal(service['@type'], 'Service');
+    assert.equal(service.provider['@id'], 'https://ozarklandclearing.com/#business');
+  }
+  await page.close();
+});

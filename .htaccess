@@ -1,0 +1,5 @@
+# Consolidate legacy page URLs on the production homepage.
+RedirectMatch 301 "^/(index - Copy( \(2\))?|original|orange - broken images and css)\.html$" https://ozarklandclearing.com/
+RewriteEngine on
+RewriteCond %{HTTP_HOST} ^www\.ozarklandclearing\.com$ [NC]
+RewriteRule ^(.*)$ https://ozarklandclearing.com/$1 [R=301,L]

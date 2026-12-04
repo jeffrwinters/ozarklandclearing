@@ -244,3 +244,10 @@ footer { text-align: center; padding: 24px 20px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+.service-hero { padding: 48px 20px; }
+.service-hero .logo { max-width: 240px; }
+.service-detail { max-width: 860px; text-align: left; }
+.service-detail section { margin: 0 0 40px; }
+.service-detail h2 { line-height: 1.35; }
+.breadcrumb { color: #bbb; margin: 0 0 40px; }
+.related-services { border-top: 2px solid #8b0000; padding-top: 20px; line-height: 2; }

@@ -18,13 +18,13 @@ PLAYWRIGHT_PATH=/home/jeff/Projects/midwestboatparty/node_modules/playwright nod
 
 ## Publishing
 
-The repository has a GitHub Pages site, but the production domain currently
-resolves to Namecheap shared hosting. A GitHub push alone does not publish to
+The production domain uses Namecheap shared hosting. A GitHub push alone does not publish to
 https://ozarklandclearing.com/.
 
 Back up the production files outside the public web root before uploading changes.
-Upload `index.html`, `css/style.css`, `js/site.js`, `images/logo.webp`,
-`robots.txt`, and `sitemap.xml`, preserving their folder paths and other existing files.
+Upload `index.html`, `forestry-mulching.html`, `brush-lot-clearing.html`,
+`dirt-work.html`, `css/style.css`, `js/site.js`, `images/logo.webp`,
+`robots.txt`, `sitemap.xml`, and `.htaccess`, preserving their folder paths and other existing files.
 Keep the existing photos and hero background. Do not upload `.git`, tests, or README.
 After upload, check the live canonical URL, contact links, mobile layout, and
 https://ozarklandclearing.com/sitemap.xml before submitting the sitemap in Search Console.
@@ -41,3 +41,7 @@ The broken placeholder Formspree form has been replaced by direct telephone and
 email links. The email link requires the visitor to send their message using
 their own email app. A web form needs a real configured endpoint and an inbox
 delivery check before being restored.
+
+Legacy HTML copies redirect to the production homepage through `.htaccess`.
+Archived source copies are retained outside the repository on Agnes; hosting
+backups and legacy files are kept outside `public_html`.
