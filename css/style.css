@@ -147,14 +147,7 @@ button {
 }
 
 section {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: all .8s ease;
-}
-
-section.visible {
-  opacity: 1;
-  transform: translateY(0);
+  scroll-margin-top: 24px;
 }
 .mobile-call {
   position: fixed;
@@ -226,4 +219,28 @@ section.visible {
 .hero > *:not(.dust-layer) {
   position: relative;
   z-index: 2;
+}
+/* Local service information uses the existing colors and typography. */
+* { box-sizing: border-box; }
+a { color: inherit; }
+a:focus-visible, input:focus-visible { outline: 3px solid #f5b54a; outline-offset: 5px; }
+.hero nav { margin-top: 24px; line-height: 2; }
+.hero nav a { padding: 6px; }
+p { line-height: 1.65; }
+.service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 36px; text-align: left; }
+.service-grid article { border-top: 2px solid #8b0000; }
+.contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.contact-note { color: #aaa; font-size: .95rem; }
+.footer-info { flex-wrap: wrap; overflow-wrap: anywhere; }
+footer { text-align: center; padding: 24px 20px; }
+@media (max-width: 768px) {
+  body { padding-bottom: 64px; }
+  .service-grid { grid-template-columns: 1fr; gap: 16px; }
+  .services, .gallery, .contact, .before-after { padding: 48px 20px; }
+  .contact-actions { flex-direction: column; }
+  .contact-actions .cta { margin-top: 12px; padding: 15px 18px; }
+  .footer-info { gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
