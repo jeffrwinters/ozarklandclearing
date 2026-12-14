@@ -23,7 +23,7 @@ https://ozarklandclearing.com/.
 
 Back up the production files outside the public web root before uploading changes.
 Upload `index.html`, `forestry-mulching.html`, `brush-lot-clearing.html`,
-`dirt-work.html`, `css/style.css`, `js/site.js`, `images/logo.webp`,
+`dirt-work.html`, `snow-removal.html`, `css/style.css`, `js/site.js`, `images/logo.webp`,
 `robots.txt`, `sitemap.xml`, and `.htaccess`, preserving their folder paths and other existing files.
 Keep the existing photos and hero background. Do not upload `.git`, tests, or README.
 After upload, check the live canonical URL, contact links, mobile layout, and

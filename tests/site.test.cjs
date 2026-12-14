@@ -86,7 +86,8 @@ test('service pages are discoverable, readable on mobile, and included in the si
   for (const [path, heading] of [
     ['forestry-mulching.html', 'Forestry Mulching'],
     ['brush-lot-clearing.html', 'Brush & Lot Clearing'],
-    ['dirt-work.html', 'Dirt Work & Site Preparation']
+    ['dirt-work.html', 'Dirt Work & Site Preparation'],
+    ['snow-removal.html', 'Snow Removal']
   ]) {
     await page.goto(origin);
     await page.locator('#services a[href="' + path + '"]').first().click();
