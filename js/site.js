@@ -9,6 +9,22 @@
     });
   });
 
+  const serviceMenu = document.querySelector('.services-dropdown');
+  if (serviceMenu) {
+    document.addEventListener('click', event => {
+      if (!serviceMenu.contains(event.target) || event.target.closest('a')) serviceMenu.open = false;
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && serviceMenu.open) {
+        serviceMenu.open = false;
+        serviceMenu.querySelector('summary').focus();
+      }
+    });
+    serviceMenu.addEventListener('focusout', event => {
+      if (!serviceMenu.contains(event.relatedTarget)) serviceMenu.open = false;
+    });
+  }
+
   const slider = document.querySelector('.slider-control');
   const overlay = document.querySelector('.overlay');
   if (slider && overlay) {

@@ -310,3 +310,19 @@ section { scroll-margin-top: 96px; }
   .brand-name { font-size: 16px; }
   .header-call { font-size: 13px; padding: 10px 8px; }
 }
+
+/* Native disclosure keeps service navigation usable with keyboard, touch, and without JS. */
+.services-dropdown { position: relative; }
+.services-dropdown summary { cursor: pointer; list-style: none; padding: 12px 0; color: #eee; user-select: none; }
+.services-dropdown summary::-webkit-details-marker { display: none; }
+.services-dropdown summary span { display: inline-block; margin-left: 5px; color: #c8a06b; }
+.services-dropdown[open] summary span { transform: rotate(180deg); }
+.services-dropdown summary:focus-visible { outline: 3px solid #f5b54a; outline-offset: 5px; }
+.services-menu { position: absolute; top: calc(100% + 8px); right: 0; width: 280px; max-width: calc(100vw - 32px); padding: 8px; background: #131313; border: 1px solid #633030; border-top: 3px solid #a52222; border-radius: 0 0 6px 6px; box-shadow: 0 16px 36px rgba(0,0,0,.55); }
+.services-menu a { display: block; padding: 12px; line-height: 1.4; color: #eee; }
+.services-menu a:hover, .services-menu a:focus-visible { background: #381313; }
+.services-menu .all-services-link { border-top: 1px solid #383030; margin-top: 4px; color: #d5b184; }
+@media (max-width: 480px) {
+  .header-nav .header-call { display: none; }
+  .services-dropdown summary { padding: 12px 4px; }
+}
